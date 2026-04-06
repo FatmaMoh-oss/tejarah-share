@@ -1,0 +1,53 @@
+{
+  "kind": "collectionType",
+  "collectionName": "team_members",
+  "info": {
+    "singularName": "team-member",
+    "pluralName": "team-members",
+    "displayName": "عن الوزارة - أعضاء الفريق",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "team": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::team.team"
+    },
+    "positionTitleArabic": {
+      "type": "string",
+      "required": true,
+      "maxLength": 255
+    },
+    "positionTitleEnglish": {
+      "type": "string",
+      "required": true,
+      "maxLength": 255
+    },
+    "nameArabic": {
+      "type": "string",
+      "required": true,
+      "maxLength": 255
+    },
+    "nameEnglish": {
+      "type": "string",
+      "required": true,
+      "maxLength": 255
+    },
+    "order": {
+      "type": "integer",
+      "required": true,
+      "default": 1
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "required": true,
+      "allowedTypes": [
+        "images"
+      ]
+    }
+  }
+}

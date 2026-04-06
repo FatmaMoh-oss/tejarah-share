@@ -1,0 +1,41 @@
+{
+  "kind": "collectionType",
+  "collectionName": "stats",
+  "info": {
+    "singularName": "stat",
+    "pluralName": "stats",
+    "displayName": "الرئيسية - الإحصائيات"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "statArabic": {
+      "type": "string",
+      "maxLength": 255
+    },
+    "statEnglish": {
+      "type": "string",
+      "maxLength": 255
+    },
+    "descriptionArabic": {
+      "type": "text"
+    },
+    "descriptionEnglish": {
+      "type": "text"
+    },
+    "order": {
+      "type": "integer",
+      "required": true,
+      "default": 1
+    },
+    "background": {
+      "allowedTypes": [
+        "images"
+      ],
+      "type": "media",
+      "multiple": false,
+      "required": true
+    }
+  }
+}

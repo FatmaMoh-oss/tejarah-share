@@ -1,0 +1,4 @@
+server/tmp
+.env
+__pycache__/
+.vscode/

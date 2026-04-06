@@ -1,0 +1,96 @@
+services:
+  web:
+    container_name: mociip-web
+    build:
+      context: ./web
+      target: base
+    entrypoint: /bin/sh /app/entrypoint.sh
+    ports:
+      - 3000:3000
+    volumes:
+      - ./web:/app:rw,cached
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "http://localhost:3000"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    environment:
+      - STRAPI_BASE_URL=http://strapi:1337
+      - NEXT_PUBLIC_STRAPI_BASE_URL=http://localhost:1337
+      - NEXT_PUBLIC_STRAPI_READONLY_API_KEY={your_readonly_api_key}
+    networks:
+      - mociip
+
+  # server:
+  #   build:
+  #     context: ./server
+  #     dockerfile: Dockerfile.dev
+  #   container_name: mociip-server
+  #   working_dir: /app
+  #   ports:
+  #     - 8081:8081
+  #   volumes:
+  #     - ./server:/app
+  #   networks:
+  #     - mociip
+
+  strapi:
+    build:
+      context: ./strapi
+      dockerfile: Dockerfile.dev
+    container_name: mociip-strapi
+    environment:
+      HOST: 0.0.0.0
+      PORT: 1337
+      APP_KEYS: DEVELOPMENT_API_KEY
+      API_TOKEN_SALT: saltyToken
+      ADMIN_JWT_SECRET: adminSecret
+      TRANSFER_TOKEN_SALT: transferTokenSalt
+      DATABASE_CLIENT: postgres
+      DATABASE_HOST: mociip-strapi-db
+      DATABASE_PORT: 5432
+      DATABASE_NAME: strapi
+      DATABASE_USERNAME: postgres
+      DATABASE_PASSWORD: 123456
+      DATABASE_SSL: false
+      DATABASE_FILENAME:
+      JWT_SECRET: jwtSecret
+      INIT_ADMIN_EMAIL: admin@rihal.om
+      INIT_ADMIN_PASSWORD: Aa123456
+      INIT_ADMIN_FIRST_NAME: Rihal
+      INIT_ADMIN_LAST_NAME: Admin
+      INIT_ADMIN_USERNAME: admin@rihal.om
+    ports:
+      - "1337:1337"
+    volumes:
+      - ./strapi:/srv/app
+      - strapi_node_modules:/srv/app/node_modules
+      - strapi_uploads:/opt/app/public/uploads
+    depends_on:
+      - strapi-db
+    restart: unless-stopped
+    networks:
+      - mociip
+
+  strapi-db:
+    image: postgres:latest
+    container_name: mociip-strapi-db
+    environment:
+      POSTGRES_DB: strapi
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 123456
+    ports:
+      - "5432:5432"
+    volumes:
+      - strapi_data:/var/lib/postgresql/data:rw
+    restart: unless-stopped
+    networks:
+      - mociip
+
+volumes:
+  strapi_data:
+  strapi_node_modules:
+  strapi_uploads:
+
+networks:
+  mociip:

@@ -1,0 +1,73 @@
+{
+  "kind": "singleType",
+  "collectionName": "ads",
+  "info": {
+    "singularName": "ad",
+    "pluralName": "ads",
+    "displayName": "الرئيسية - إعلان هام",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {
+    "i18n": {
+      "localized": true
+    }
+  },
+  "attributes": {
+    "titleArabic": {
+      "type": "string",
+      "required": true,
+      "maxLength": 50
+    },
+    "titleEnglish": {
+      "type": "string",
+      "maxLength": 50,
+      "required": true
+    },
+    "descriptionArabic": {
+      "type": "text",
+      "required": true,
+      "maxLength": 250
+    },
+    "descriptionEnglish": {
+      "type": "text",
+      "required": true,
+      "maxLength": 250
+    },
+    "buttonTextArabic": {
+      "type": "string",
+      "required": false,
+      "maxLength": 20
+    },
+    "buttonTextEnglish": {
+      "type": "string",
+      "maxLength": 20
+    },
+    "buttonUrlArabic": {
+      "type": "string",
+      "regex": "^https:\\/\\/[^\\s/$.?#].[^\\s]*$"
+    },
+    "buttonUrlEnglish": {
+      "type": "string",
+      "regex": "^https:\\/\\/[^\\s/$.?#].[^\\s]*$"
+    },
+    "imageArabic": {
+      "type": "media",
+      "multiple": false,
+      "required": true,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "imageEnglish": {
+      "type": "media",
+      "multiple": false,
+      "required": true,
+      "allowedTypes": [
+        "images"
+      ]
+    }
+  }
+}

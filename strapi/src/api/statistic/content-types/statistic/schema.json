@@ -1,0 +1,33 @@
+{
+  "kind": "singleType",
+  "collectionName": "statistics",
+  "info": {
+    "singularName": "statistic",
+    "pluralName": "statistics",
+    "displayName": "الرئيسية - الإحصائيات",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {
+    "i18n": {
+      "localized": true
+    }
+  },
+  "attributes": {
+    "statistics": {
+      "displayName": "statistic",
+      "type": "component",
+      "repeatable": true,
+      "component": "home-page.statistic",
+      "pluginOptions": {
+        "i18n": {
+          "localized": false
+        }
+      },
+      "max": 3,
+      "required": true
+    }
+  }
+}

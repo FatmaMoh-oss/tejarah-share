@@ -1,0 +1,100 @@
+services:
+  proxy:
+    container_name: mociip-proxy
+    image: ghcr.io/rihal-om/mociip/proxy:prod-150425-3
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - /home/ubuntu/ssl:/etc/nginx/ssl:ro
+    networks:
+      - mociip-network
+    depends_on:
+      - web
+
+  web:
+    container_name: mociip-web
+    image: ghcr.io/rihal-om/mociip/web:prod-150425-1
+    restart: unless-stopped
+    networks:
+      - mociip-network
+
+  strapi:
+    container_name: mociip-strapi
+    image: ghcr.io/rihal-om/mociip/strapi:prod-150425
+    restart: unless-stopped
+    environment:
+      API_TOKEN_SALT: 8e274b59-041c-4265-800c-cf6c7b4f98ee
+      DATABASE_CLIENT: postgres
+      DATABASE_HOST: mociip-strapi-db
+      DATABASE_PORT: 5432
+      DATABASE_NAME: postgres
+      DATABASE_USERNAME: postgres
+      DATABASE_PASSWORD: 2Hshxm501GM0
+      DATABASE_SSL: false
+      JWT_SECRET: 3438921e-5863-4082-b2ed-80336ff51ccd
+      ADMIN_JWT_SECRET: 02fe4a7a-3241-4fa0-9166-8a85b03bf5a6
+      APP_KEYS: "4e6106ba-bc31-401c-83bd-f11996cee0c0,953a3e3e-d4f0-45bc-bb02-2387f005ae28"
+      NODE_ENV: production
+    volumes:
+      - strapi-uploads:/opt/app/public/uploads
+    networks:
+      - mociip-network
+    depends_on:
+      strapi-db:
+        condition: service_healthy
+
+  strapi-db:
+    container_name: mociip-strapi-db
+    restart: unless-stopped
+    image: postgres:17.4-alpine3.21
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 2Hshxm501GM0
+      POSTGRES_DB: postgres
+    volumes:
+      - strapi-data:/var/lib/postgresql/data/
+    networks:
+      - mociip-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  chatbot:
+    image: ghcr.io/rihal-om/mociip/chatbot:latest
+    container_name: mociip-chatbot
+    restart: unless-stopped
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - CUSTOM_AUTH_TOKEN=${CUSTOM_AUTH_TOKEN}
+      - QDRANT_HOST=qdrant
+      - QDRANT_PORT=6333
+      - CORS_ALLOWED_ORIGINS=${CORS_ALLOWED_ORIGINS}
+    depends_on:
+      - qdrant
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8080 --workers 2
+    networks:
+      - mociip-network
+
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: mociip-qdrant
+    volumes:
+      - qdrant_data:/qdrant/storage
+    environment:
+      - QDRANT_ALLOW_CORS=true
+    restart: unless-stopped
+    networks:
+      - mociip-network
+
+volumes:
+  strapi-data:
+  strapi-uploads:
+  qdrant_data:
+
+networks:
+  mociip-network:
+    driver: bridge

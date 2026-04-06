@@ -1,0 +1,37 @@
+{
+  "collectionName": "components_home_page_hero_section_items",
+  "info": {
+    "displayName": "Hero Section Item"
+  },
+  "options": {},
+  "attributes": {
+    "titleArabic": {
+      "type": "string",
+      "required": true,
+      "maxLength": 60
+    },
+    "titleEnglish": {
+      "type": "string",
+      "required": true,
+      "maxLength": 60
+    },
+    "descriptionArabic": {
+      "type": "text",
+      "required": false,
+      "maxLength": 200
+    },
+    "descriptionEnglish": {
+      "type": "text",
+      "maxLength": 200
+    },
+    "media": {
+      "allowedTypes": [
+        "videos",
+        "images"
+      ],
+      "type": "media",
+      "multiple": false,
+      "required": true
+    }
+  }
+}

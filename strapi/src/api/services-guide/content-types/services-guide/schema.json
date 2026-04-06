@@ -1,0 +1,30 @@
+{
+  "kind": "singleType",
+  "collectionName": "services_guides",
+  "info": {
+    "singularName": "services-guide",
+    "pluralName": "services-guides",
+    "displayName": "دليل الخدمات"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "servicesGuideArabic": {
+      "allowedTypes": [
+        "files"
+      ],
+      "type": "media",
+      "multiple": false,
+      "required": true
+    },
+    "servicesGuideEnglish": {
+      "allowedTypes": [
+        "files"
+      ],
+      "type": "media",
+      "multiple": false,
+      "required": true
+    }
+  }
+}

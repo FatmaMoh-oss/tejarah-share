@@ -1,0 +1,27 @@
+{
+  "kind": "collectionType",
+  "collectionName": "tags",
+  "info": {
+    "singularName": "tag",
+    "pluralName": "tags",
+    "displayName": "الوسوم",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "tagArabic": {
+      "type": "string",
+      "maxLength": 120,
+      "required": true,
+      "pluginOptions": {}
+    },
+    "tagEnglish": {
+      "type": "string",
+      "required": true,
+      "maxLength": 120
+    }
+  }
+}

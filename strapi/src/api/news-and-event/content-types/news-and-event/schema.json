@@ -1,0 +1,62 @@
+{
+  "kind": "collectionType",
+  "collectionName": "news_and_events",
+  "info": {
+    "singularName": "news-and-event",
+    "pluralName": "news-and-events",
+    "displayName": "المركز الإعلامي - الأخبار والفعاليات",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "titleArabic": {
+      "type": "string",
+      "required": true
+    },
+    "titleEnglish": {
+      "type": "string",
+      "required": true
+    },
+    "thumbnail": {
+      "type": "media",
+      "multiple": false,
+      "required": true,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "contentArabic": {
+      "type": "text",
+      "required": true
+    },
+    "contentEnglish": {
+      "type": "text",
+      "required": true
+    },
+    "date": {
+      "type": "date"
+    },
+    "locationArabic": {
+      "type": "string",
+      "required": false
+    },
+    "locationEnglish": {
+      "type": "string"
+    },
+    "tags": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::tag.tag"
+    },
+    "type": {
+      "type": "enumeration",
+      "enum": [
+        "أخبار | News",
+        "فعاليات | Events"
+      ]
+    }
+  }
+}

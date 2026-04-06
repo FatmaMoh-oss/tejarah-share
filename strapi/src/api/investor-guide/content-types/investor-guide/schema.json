@@ -1,0 +1,30 @@
+{
+  "kind": "singleType",
+  "collectionName": "investor_guides",
+  "info": {
+    "singularName": "investor-guide",
+    "pluralName": "investor-guides",
+    "displayName": "دليل المستثمر"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "investorGuideArabic": {
+      "allowedTypes": [
+        "files"
+      ],
+      "type": "media",
+      "multiple": false,
+      "required": true
+    },
+    "investorGuideEnglish": {
+      "allowedTypes": [
+        "files"
+      ],
+      "type": "media",
+      "multiple": false,
+      "required": true
+    }
+  }
+}

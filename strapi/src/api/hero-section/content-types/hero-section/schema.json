@@ -1,0 +1,21 @@
+{
+  "kind": "singleType",
+  "collectionName": "hero_sections",
+  "info": {
+    "singularName": "hero-section",
+    "pluralName": "hero-sections",
+    "displayName": "الرئيسية - الواجهة الرئيسية"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "heroSectionItems": {
+      "type": "component",
+      "repeatable": true,
+      "component": "home-page.hero-section-item",
+      "required": true,
+      "min": 1
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "kind": "collectionType",
+  "collectionName": "royal_decrees",
+  "info": {
+    "singularName": "royal-decree",
+    "pluralName": "royal-decrees",
+    "displayName": "القوانين والتشريعات - المراسيم السلطانية",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "titleArabic": {
+      "type": "string",
+      "required": true,
+      "maxLength": 255
+    },
+    "titleEnglish": {
+      "type": "string",
+      "required": true,
+      "maxLength": 255
+    },
+    "number": {
+      "type": "integer",
+      "required": true,
+      "unique": true
+    },
+    "year": {
+      "type": "integer",
+      "required": true,
+      "min": 1970,
+      "max": 2999
+    },
+    "issuedOn": {
+      "type": "date",
+      "required": true
+    },
+    "file": {
+      "type": "media",
+      "multiple": false,
+      "required": true,
+      "allowedTypes": [
+        "files"
+      ]
+    }
+  }
+}
